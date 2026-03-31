@@ -1,0 +1,986 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+<meta charset="UTF-8"/>
+<link rel="icon" type="image/svg+xml" href="./public/nexraft-favicon.svg">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Nexraft</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,300;0,400;0,500;0,700;0,800;1,300&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet"/>
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+ 
+/* ─── THEME TOKENS ─── */
+[data-theme="dark"] {
+  --bg:        #0F172A;
+  --bg2:       #1E293B;
+  --bg3:       #0D1117;
+  --surface:   #1E293B;
+  --surface2:  #273449;
+  --border:    rgba(255,255,255,0.08);
+  --border2:   rgba(255,255,255,0.14);
+  --text:      #F1F5F9;
+  --text2:     #94A3B8;
+  --text3:     #64748B;
+  --orange:    #F97316;
+  --orange2:   #FB923C;
+  --orange-bg: rgba(249,115,22,0.10);
+  --orange-bd: rgba(249,115,22,0.28);
+  --shadow:    0 4px 24px rgba(0,0,0,0.4);
+  --nav-bg:    rgba(15,23,42,0.88);
+  --input-bg:  #111827;
+  --check:     #22C55E;
+}
+ 
+[data-theme="light"] {
+  --bg:        #FFFFFF;
+  --bg2:       #F8FAFC;
+  --bg3:       #F1F5F9;
+  --surface:   #FFFFFF;
+  --surface2:  #F8FAFC;
+  --border:    rgba(15,23,42,0.08);
+  --border2:   rgba(15,23,42,0.14);
+  --text:      #0F172A;
+  --text2:     #475569;
+  --text3:     #94A3B8;
+  --orange:    #EA6C10;
+  --orange2:   #F97316;
+  --orange-bg: rgba(234,108,16,0.08);
+  --orange-bd: rgba(234,108,16,0.25);
+  --shadow:    0 4px 24px rgba(15,23,42,0.10);
+  --nav-bg:    rgba(255,255,255,0.90);
+  --input-bg:  #F8FAFC;
+  --check:     #16A34A;
+}
+ 
+html { scroll-behavior: smooth; }
+ 
+body {
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  transition: background 0.4s ease, color 0.3s ease;
+}
+ 
+/* ─── SCROLLBAR ─── */
+::-webkit-scrollbar { width: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--orange); border-radius: 3px; }
+ 
+/* ─── NAVBAR ─── */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 1000;
+  display: flex; align-items: center; justify-content: space-between;
+  padding: 0 6vw; height: 70px;
+  background: var(--nav-bg);
+  backdrop-filter: blur(20px);
+  -webkit-backdrop-filter: blur(20px);
+  border-bottom: 1px solid var(--border);
+  transition: background 0.4s ease, border-color 0.3s ease;
+}
+ 
+.nav-logo { display: flex; align-items: center; gap: 10px; text-decoration: none; }
+ 
+.nav-icon {
+  width: 38px; height: 38px;
+  background: var(--surface2);
+  border-radius: 10px;
+  border: 1px solid var(--border2);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s;
+}
+ 
+.nav-wordmark {
+  font-size: 17px; font-weight: 800;
+  letter-spacing: 3px; color: var(--text);
+  transition: color 0.3s;
+}
+ 
+.nav-wordmark em { color: var(--orange); font-style: normal; }
+ 
+.nav-links { display: flex; align-items: center; gap: 32px; list-style: none; }
+.nav-links a {
+  font-size: 13px; font-weight: 500;
+  color: var(--text2); text-decoration: none;
+  letter-spacing: 0.3px;
+  transition: color 0.2s;
+}
+.nav-links a:hover { color: var(--orange); }
+ 
+/* ─── THEME TOGGLE ─── */
+.toggle-wrap { display: flex; align-items: center; gap: 8px; }
+.toggle-label { font-size: 11px; color: var(--text3); font-weight: 500; letter-spacing: 0.5px; transition: color 0.3s; }
+ 
+.toggle {
+  position: relative; width: 48px; height: 26px;
+  background: var(--surface2);
+  border-radius: 13px;
+  border: 1px solid var(--border2);
+  cursor: pointer;
+  transition: background 0.3s, border-color 0.3s;
+}
+.toggle input { display: none; }
+.toggle-thumb {
+  position: absolute; top: 3px; left: 3px;
+  width: 20px; height: 20px;
+  background: var(--orange);
+  border-radius: 50%;
+  transition: transform 0.3s cubic-bezier(.34,1.56,.64,1), background 0.3s;
+  display: flex; align-items: center; justify-content: center;
+}
+[data-theme="light"] .toggle-thumb { transform: translateX(22px); }
+ 
+.toggle-icon { font-size: 11px; line-height: 1; }
+ 
+.nav-cta {
+  background: var(--orange);
+  color: #fff !important;
+  padding: 9px 22px;
+  border-radius: 8px;
+  font-weight: 700 !important;
+  font-size: 13px !important;
+  transition: background 0.2s, transform 0.15s !important;
+  border: none !important;
+}
+.nav-cta:hover { background: var(--orange2) !important; transform: translateY(-1px); }
+ 
+/* ─── HERO ─── */
+.hero {
+  min-height: 100vh;
+  display: flex; flex-direction: column;
+  align-items: center; justify-content: center;
+  text-align: center;
+  padding: 130px 6vw 80px;
+  position: relative; z-index: 1;
+}
+ 
+.hero-grid {
+  position: absolute; inset: 0; z-index: -1;
+  background-image:
+    linear-gradient(var(--border) 1px, transparent 1px),
+    linear-gradient(90deg, var(--border) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, black 20%, transparent 100%);
+  -webkit-mask-image: radial-gradient(ellipse 75% 65% at 50% 40%, black 20%, transparent 100%);
+  transition: background-image 0.4s;
+}
+ 
+.hero-glow {
+  position: absolute; top: 15%; left: 50%;
+  transform: translateX(-50%);
+  width: 700px; height: 500px;
+  background: radial-gradient(ellipse, rgba(249,115,22,0.13) 0%, transparent 65%);
+  pointer-events: none; z-index: -1;
+  transition: opacity 0.4s;
+}
+ 
+.badge {
+  display: inline-flex; align-items: center; gap: 8px;
+  background: var(--orange-bg);
+  border: 1px solid var(--orange-bd);
+  border-radius: 99px;
+  padding: 7px 18px;
+  font-size: 12px; font-weight: 600;
+  color: var(--orange); letter-spacing: 0.8px;
+  margin-bottom: 32px;
+  animation: fadeUp 0.6s ease both;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+ 
+.badge-dot {
+  width: 6px; height: 6px;
+  background: var(--orange); border-radius: 50%;
+  animation: blink 2s ease-in-out infinite;
+}
+ 
+@keyframes blink { 0%,100%{opacity:1;transform:scale(1);} 50%{opacity:0.4;transform:scale(1.5);} }
+ 
+h1 {
+  font-size: clamp(40px, 6.5vw, 78px);
+  font-weight: 800; line-height: 1.08;
+  letter-spacing: -2.5px;
+  max-width: 860px; margin-bottom: 24px;
+  animation: fadeUp 0.6s 0.1s ease both;
+  color: var(--text);
+  transition: color 0.3s;
+}
+ 
+h1 .accent { color: var(--orange); }
+ 
+.hero-sub {
+  font-size: clamp(15px, 1.8vw, 18px);
+  font-weight: 300; color: var(--text2);
+  max-width: 540px; line-height: 1.75;
+  margin-bottom: 44px;
+  animation: fadeUp 0.6s 0.2s ease both;
+  transition: color 0.3s;
+}
+ 
+.hero-btns {
+  display: flex; gap: 14px; flex-wrap: wrap; justify-content: center;
+  animation: fadeUp 0.6s 0.32s ease both;
+  margin-bottom: 68px;
+}
+ 
+.btn-primary {
+  background: var(--orange); color: #fff;
+  padding: 14px 30px; border-radius: 10px;
+  font-size: 15px; font-weight: 700;
+  text-decoration: none; border: none; cursor: pointer;
+  transition: background 0.2s, transform 0.15s;
+  letter-spacing: 0.2px;
+}
+.btn-primary:hover { background: var(--orange2); transform: translateY(-2px); }
+ 
+.btn-ghost {
+  background: transparent; color: var(--text);
+  padding: 14px 30px; border-radius: 10px;
+  font-size: 15px; font-weight: 500;
+  text-decoration: none; cursor: pointer;
+  border: 1px solid var(--border2);
+  transition: border-color 0.2s, background 0.2s, transform 0.15s, color 0.3s;
+}
+.btn-ghost:hover { border-color: var(--orange); color: var(--orange); transform: translateY(-2px); }
+ 
+/* Code block */
+.hero-code {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 14px;
+  padding: 22px 26px;
+  font-family: 'Fira Code', monospace;
+  font-size: 13px; line-height: 1.9;
+  text-align: left; max-width: 480px; width: 100%;
+  animation: fadeUp 0.6s 0.45s ease both;
+  transition: background 0.3s, border-color 0.3s;
+}
+.code-dots { display: flex; gap: 6px; margin-bottom: 14px; }
+.code-dots span { width: 10px; height: 10px; border-radius: 50%; }
+.dot-r { background: #FF5F57; } .dot-y { background: #FEBC2E; } .dot-g { background: #28C840; }
+.c-c { color: var(--text3); }
+.c-k { color: #7DD3FC; }
+.c-s { color: var(--orange2); }
+.c-f { color: #A78BFA; }
+.c-n { color: #34D399; }
+.c-w { color: var(--text); }
+ 
+/* ─── STATS ─── */
+.stats-bar {
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  transition: border-color 0.3s;
+}
+ 
+.stat {
+  padding: 40px 24px; text-align: center;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s, border-color 0.3s;
+}
+.stat:last-child { border-right: none; }
+.stat:hover { background: var(--surface); }
+ 
+.stat-n {
+  font-size: 38px; font-weight: 800;
+  color: var(--text); letter-spacing: -1.5px;
+  line-height: 1; margin-bottom: 6px;
+  transition: color 0.3s;
+}
+.stat-n span { color: var(--orange); }
+.stat-l { font-size: 11px; color: var(--text3); letter-spacing: 1.8px; font-weight: 600; text-transform: uppercase; transition: color 0.3s; }
+ 
+/* ─── SECTIONS ─── */
+.section { padding: 110px 6vw; position: relative; z-index: 1; }
+.section-alt { background: var(--bg2); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); transition: background 0.3s, border-color 0.3s; }
+ 
+.section-eyebrow {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px; color: var(--orange);
+  letter-spacing: 2.5px; margin-bottom: 14px;
+  display: block; font-weight: 500;
+}
+ 
+.section-title {
+  font-size: clamp(26px, 3.5vw, 40px);
+  font-weight: 800; letter-spacing: -1px;
+  line-height: 1.15; margin-bottom: 14px;
+  color: var(--text); transition: color 0.3s;
+}
+ 
+.section-sub {
+  font-size: 16px; color: var(--text2); font-weight: 300;
+  max-width: 460px; line-height: 1.75;
+  margin-bottom: 56px; transition: color 0.3s;
+}
+ 
+/* ─── SERVICE CARDS ─── */
+.services-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+}
+ 
+.service-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 18px;
+  padding: 32px 28px;
+  display: flex; flex-direction: column;
+  position: relative; overflow: hidden;
+  transition: background 0.3s, border-color 0.3s, transform 0.2s, box-shadow 0.2s;
+  cursor: default;
+}
+.service-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow);
+  border-color: var(--orange-bd);
+}
+ 
+.service-card.featured {
+  border-color: var(--orange);
+  background: var(--surface);
+}
+ 
+.featured-tag {
+  position: absolute; top: 0; right: 28px;
+  background: var(--orange); color: #fff;
+  font-size: 11px; font-weight: 700;
+  letter-spacing: 1px; padding: 5px 14px;
+  border-radius: 0 0 10px 10px;
+}
+ 
+.card-icon {
+  width: 48px; height: 48px;
+  background: var(--orange-bg);
+  border: 1px solid var(--orange-bd);
+  border-radius: 13px;
+  display: flex; align-items: center; justify-content: center;
+  margin-bottom: 20px;
+  transition: background 0.3s, border-color 0.3s;
+}
+.card-icon svg { width: 22px; height: 22px; stroke: var(--orange); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+ 
+.card-name { font-size: 18px; font-weight: 700; margin-bottom: 8px; color: var(--text); transition: color 0.3s; }
+.card-desc { font-size: 13.5px; color: var(--text2); line-height: 1.7; font-weight: 300; margin-bottom: 22px; flex: 1; transition: color 0.3s; }
+ 
+.card-price {
+  display: flex; align-items: baseline; gap: 4px;
+  margin-bottom: 20px;
+  padding-top: 18px;
+  border-top: 1px solid var(--border);
+  transition: border-color 0.3s;
+}
+.price-from { font-size: 11px; color: var(--text3); font-weight: 500; letter-spacing: 0.5px; }
+.price-amount { font-size: 30px; font-weight: 800; color: var(--text); letter-spacing: -1px; transition: color 0.3s; }
+.price-cur { font-size: 16px; font-weight: 600; color: var(--orange); align-self: flex-start; margin-top: 4px; }
+.price-period { font-size: 12px; color: var(--text3); font-weight: 400; }
+ 
+.card-features { list-style: none; margin-bottom: 26px; display: flex; flex-direction: column; gap: 9px; }
+.card-features li {
+  font-size: 13px; color: var(--text2);
+  display: flex; align-items: center; gap: 9px;
+  font-weight: 400; transition: color 0.3s;
+}
+.card-features li::before {
+  content: '';
+  width: 16px; height: 16px; border-radius: 50%;
+  background: var(--orange-bg);
+  border: 1px solid var(--orange-bd);
+  flex-shrink: 0;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='M3 8l3.5 3.5 6.5-7' stroke='%23F97316' stroke-width='1.8' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-size: 12px; background-position: center; background-repeat: no-repeat;
+  transition: background-color 0.3s, border-color 0.3s;
+}
+ 
+.card-btn {
+  display: block; text-align: center;
+  padding: 12px; border-radius: 10px;
+  font-size: 14px; font-weight: 700;
+  text-decoration: none; cursor: pointer; border: none;
+  transition: background 0.2s, color 0.2s, transform 0.15s;
+}
+.card-btn-primary { background: var(--orange); color: #fff; }
+.card-btn-primary:hover { background: var(--orange2); transform: translateY(-1px); }
+.card-btn-ghost { background: var(--orange-bg); color: var(--orange); border: 1px solid var(--orange-bd); }
+.card-btn-ghost:hover { background: var(--orange); color: #fff; transform: translateY(-1px); }
+ 
+/* ─── PROCESS ─── */
+.process-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 0;
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: border-color 0.3s;
+}
+ 
+.process-step {
+  padding: 36px 28px;
+  border-right: 1px solid var(--border);
+  transition: background 0.2s, border-color 0.3s;
+  position: relative;
+}
+.process-step:last-child { border-right: none; }
+.process-step:hover { background: var(--surface2); }
+ 
+.step-num {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px; color: var(--orange);
+  letter-spacing: 2px; margin-bottom: 16px;
+  display: block; font-weight: 500;
+}
+.step-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text); transition: color 0.3s; }
+.step-desc { font-size: 13.5px; color: var(--text2); line-height: 1.7; font-weight: 300; transition: color 0.3s; }
+ 
+/* ─── CONTACT ─── */
+.contact-wrap {
+  display: grid;
+  grid-template-columns: 1fr 1.4fr;
+  gap: 64px;
+  align-items: start;
+}
+ 
+.contact-info h3 { font-size: 22px; font-weight: 800; margin-bottom: 12px; color: var(--text); transition: color 0.3s; }
+.contact-info p { font-size: 15px; color: var(--text2); line-height: 1.75; font-weight: 300; margin-bottom: 36px; transition: color 0.3s; }
+ 
+.contact-detail {
+  display: flex; align-items: center; gap: 14px;
+  margin-bottom: 18px;
+}
+.contact-detail-icon {
+  width: 40px; height: 40px;
+  background: var(--orange-bg);
+  border: 1px solid var(--orange-bd);
+  border-radius: 10px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; transition: background 0.3s, border-color 0.3s;
+}
+.contact-detail-icon svg { width: 18px; height: 18px; stroke: var(--orange); fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.contact-detail-text p:first-child { font-size: 11px; color: var(--text3); letter-spacing: 1px; font-weight: 600; text-transform: uppercase; margin-bottom: 2px; transition: color 0.3s; }
+.contact-detail-text p:last-child { font-size: 14px; color: var(--text); font-weight: 500; transition: color 0.3s; }
+ 
+/* ─── FORM ─── */
+.contact-form {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 20px;
+  padding: 40px 36px;
+  transition: background 0.3s, border-color 0.3s;
+}
+ 
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+ 
+.form-group { margin-bottom: 20px; }
+.form-group label {
+  display: block; font-size: 12px; font-weight: 600;
+  color: var(--text2); letter-spacing: 0.8px;
+  margin-bottom: 8px; text-transform: uppercase;
+  transition: color 0.3s;
+}
+ 
+.form-group input,
+.form-group select,
+.form-group textarea {
+  width: 100%; padding: 13px 16px;
+  background: var(--input-bg);
+  border: 1px solid var(--border2);
+  border-radius: 10px;
+  font-size: 14px; font-weight: 400;
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  outline: none;
+  transition: border-color 0.2s, background 0.3s, color 0.3s;
+  appearance: none;
+}
+ 
+.form-group input::placeholder,
+.form-group textarea::placeholder { color: var(--text3); }
+ 
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+  border-color: var(--orange);
+  box-shadow: 0 0 0 3px var(--orange-bg);
+}
+ 
+.form-group textarea { resize: vertical; min-height: 120px; }
+ 
+.form-group select {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' stroke='%2394A3B8' stroke-width='2' fill='none' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat: no-repeat; background-position: right 14px center; background-size: 16px;
+  padding-right: 40px; cursor: pointer;
+}
+ 
+.form-group select option { background: var(--input-bg); color: var(--text); }
+ 
+.form-submit {
+  width: 100%; padding: 15px;
+  background: var(--orange); color: #fff;
+  border: none; border-radius: 11px;
+  font-size: 15px; font-weight: 700;
+  cursor: pointer; letter-spacing: 0.3px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  transition: background 0.2s, transform 0.15s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
+.form-submit:hover { background: var(--orange2); transform: translateY(-1px); }
+.form-submit:active { transform: scale(0.99); }
+ 
+/* Success message */
+.form-success {
+  display: none;
+  text-align: center; padding: 28px 20px;
+  color: var(--check); font-weight: 600; font-size: 16px;
+}
+.form-success svg { width: 48px; height: 48px; stroke: var(--check); fill: none; stroke-width: 1.5; display: block; margin: 0 auto 14px; }
+ 
+/* ─── FOOTER ─── */
+footer {
+  border-top: 1px solid var(--border);
+  padding: 44px 6vw;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-wrap: wrap; gap: 20px;
+  transition: border-color 0.3s;
+}
+ 
+.foot-logo { font-size: 15px; font-weight: 800; letter-spacing: 3px; color: var(--text); transition: color 0.3s; }
+.foot-logo em { color: var(--orange); font-style: normal; }
+ 
+.foot-links { display: flex; gap: 28px; list-style: none; }
+.foot-links a { font-size: 12px; color: var(--text3); text-decoration: none; transition: color 0.2s; }
+.foot-links a:hover { color: var(--orange); }
+ 
+.foot-copy { font-size: 12px; color: var(--text3); font-weight: 300; transition: color 0.3s; }
+ 
+/* ─── REVEAL ─── */
+.reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.7s ease, transform 0.7s ease; }
+.reveal.visible { opacity: 1; transform: translateY(0); }
+ 
+@keyframes fadeUp { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:translateY(0); } }
+ 
+/* ─── RESPONSIVE ─── */
+@media (max-width: 900px) {
+  .stats-bar { grid-template-columns: repeat(2,1fr); }
+  .stat { border-bottom: 1px solid var(--border); }
+  .contact-wrap { grid-template-columns: 1fr; gap: 40px; }
+  .form-row { grid-template-columns: 1fr; }
+  .nav-links li:not(:last-child) { display: none; }
+}
+@media (max-width: 600px) {
+  .stats-bar { grid-template-columns: 1fr 1fr; }
+  .process-grid { grid-template-columns: 1fr; }
+  .process-step { border-right: none; border-bottom: 1px solid var(--border); }
+}
+</style>
+</head>
+<body>
+ 
+<!-- ── NAVBAR ── -->
+<nav>
+  <a href="#" class="nav-logo">
+    <div class="nav-icon">
+      <svg width="22" height="22" viewBox="0 0 36 36" fill="none">
+        <rect x="7" y="5" width="5" height="22" rx="2.5" fill="white"/>
+        <rect x="24" y="5" width="5" height="22" rx="2.5" fill="white"/>
+        <line x1="12" y1="6.5" x2="24" y2="26.5" stroke="#F97316" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="30" cy="30" r="3" fill="#F97316"/>
+      </svg>
+    </div>
+    <span class="nav-wordmark">NEX<em>RAFT</em></span>
+  </a>
+ 
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li>
+      <div class="toggle-wrap">
+        <span class="toggle-label" id="theme-label">DARK</span>
+        <div class="toggle" onclick="toggleTheme()" title="Toggle theme">
+          <div class="toggle-thumb">
+            <span class="toggle-icon" id="toggle-icon">🌙</span>
+          </div>
+        </div>
+      </div>
+    </li>
+    <li><a href="#contact" class="nav-cta">Message us</a></li>
+  </ul>
+</nav>
+ 
+<!-- ── HERO ── -->
+<section class="hero">
+  <div class="hero-grid"></div>
+  <div class="hero-glow"></div>
+ 
+  <h1>We craft <span class="accent">next-gen</span><br/>web experiences</h1>
+ 
+  <p class="hero-sub">Fullstack web apps, SaaS platforms, and e-commerce solutions — engineered with precision, shipped with speed.</p>
+ 
+  <div class="hero-btns">
+    <a href="#services" class="btn-primary">Explore Services</a>
+    <a href="#contact" class="btn-ghost">Start a Project →</a>
+  </div>
+ 
+  <div class="hero-code">
+    <div class="code-dots">
+      <span class="dot-r"></span><span class="dot-y"></span><span class="dot-g"></span>
+    </div>
+    <div><span class="c-c">// nexraft.io — what we build</span></div>
+    <div><span class="c-k">const</span> <span class="c-w"> stack</span> = {</div>
+    <div>&nbsp;&nbsp;<span class="c-k">frontend</span>: <span class="c-s">"React · Next.js · Tailwind"</span>,</div>
+    <div>&nbsp;&nbsp;<span class="c-k">backend</span>: <span class="c-s">"Node · MySQL · MongoDB"</span>,</div>
+    <div>&nbsp;&nbsp;<span class="c-k">delivery</span>: <span class="c-s">"Fast · Scalable · Crafted"</span>,</div>
+    <div>&nbsp;&nbsp;<span class="c-k">clients</span>: <span class="c-n">∞</span></div>
+    <div>};</div>
+    <div style="margin-top:6px"><span class="c-f">nexraft</span>.<span class="c-f">build</span>(<span class="c-w">yourIdea</span>);<span class="c-c"> // ✓ shipped</span></div>
+  </div>
+</section>
+ 
+<!-- ── STATS ── -->
+<div class="stats-bar reveal">
+  <div class="stat"><div class="stat-n">3<span>+</span></div><div class="stat-l">Projects Delivered</div></div>
+  <div class="stat"><div class="stat-n">99<span>%</span></div><div class="stat-l">Client Satisfaction</div></div>
+  <div class="stat"><div class="stat-n">5<span>x</span></div><div class="stat-l">Faster Delivery</div></div>
+  <div class="stat"><div class="stat-n">24<span>/7</span></div><div class="stat-l">Support</div></div>
+</div>
+ 
+<!-- ── SERVICES ── -->
+<section class="section" id="services">
+  <span class="section-eyebrow reveal">// services &amp; pricing</span>
+  <h2 class="section-title reveal">Everything you need to <span class="accent">ship.</span></h2>
+  <p class="section-sub reveal">Choose the plan that fits your project. All services include source code, deployment, and 30-day support.</p>
+ 
+  <div class="services-grid">
+ 
+    <!-- Card 1 -->
+    <div class="service-card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="card-name">Basic Website</div>
+      <div class="card-desc">A stunning, fast-loading marketing site that represents your brand and converts visitors into customers.</div>
+      <div class="card-price">
+        <span class="price-cur">₹</span>
+        <span class="price-amount">5,599</span>
+        <span class="price-period">&nbsp;/ project</span>
+        <span class="price-from" style="margin-left:auto">from</span>
+      </div>
+      <ul class="card-features">
+        <li>Up to 5 custom pages</li>
+        <li>Responsive & mobile-first design</li>
+        <li>SEO optimization built-in</li>
+        <li>Contact form & integrations</li>
+        <li>CMS (Contentful or Sanity)</li>
+        <li>2 rounds of revisions</li>
+      </ul>
+      <a href="#contact" class="card-btn card-btn-ghost">Get Started</a>
+    </div>
+ 
+    <!-- Card 2 — Featured -->
+    <div class="service-card featured reveal">
+      <div class="featured-tag">MOST POPULAR</div>
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><path d="M12 2L2 7l10 5 10-5-10-5z"/><path d="M2 17l10 5 10-5"/><path d="M2 12l10 5 10-5"/></svg>
+      </div>
+      <div class="card-name">Fullstack Web App</div>
+      <div class="card-desc">End-to-end custom web applications with auth, dashboards, APIs, and databases. Built to scale.</div>
+      <div class="card-price">
+        <span class="price-cur">₹</span>
+        <span class="price-amount">11,259</span>
+        <span class="price-period">&nbsp;/ project</span>
+        <span class="price-from" style="margin-left:auto">from</span>
+      </div>
+      <ul class="card-features">
+        <li>React / Next.js frontend</li>
+        <li>Node.js REST API</li>
+        <li>Mongo DB or MySQL database</li>
+        <li>Auth (JWT / OAuth / SSO)</li>
+        <li>Admin dashboard included</li>
+        <li>30-day post-launch support</li>
+      </ul>
+      <a href="#contact" class="card-btn card-btn-primary">Get Started</a>
+    </div>
+ 
+    <!-- Card 3 -->
+    <div class="service-card reveal">
+      <div class="card-icon">
+        <svg viewBox="0 0 24 24"><rect x="2" y="3" width="20" height="14" rx="2"/><line x1="8" y1="21" x2="16" y2="21"/><line x1="12" y1="17" x2="12" y2="21"/></svg>
+      </div>
+      <div class="card-name">Portfolio Website</div>
+      <div class="card-desc">A clean and modern portfolio website designed for both professionals and students to showcase their skills, projects, and achievements with a fully responsive user interface.</div>
+      <div class="card-price">
+        <span class="price-cur">₹</span>
+        <span class="price-amount">3,299</span>
+        <span class="price-period">&nbsp;/ project</span>
+        <span class="price-from" style="margin-left:auto">from</span>
+      </div>
+      <ul class="card-features">
+        <li>Responsive Design</li>
+        <li>About Section</li>
+        <li>Project Showcase</li>
+        <li>Resume download & Contact form</li>
+        <li>Fast Loading & SEO friendly</li>
+        <li>Custamizable theme</li>
+      </ul>
+      <a href="#contact" class="card-btn card-btn-ghost">Get Started</a>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── PROCESS ── -->
+<section class="section section-alt" id="process">
+  <span class="section-eyebrow reveal">// how we work</span>
+  <h2 class="section-title reveal">Simple process.<br/>Powerful results.</h2>
+  <p class="section-sub reveal">From your first message to a live product — here's how we make it happen.</p>
+ 
+  <div class="process-grid reveal">
+    <div class="process-step">
+      <span class="step-num">01 —</span>
+      <div class="step-title">Discovery Call</div>
+      <div class="step-desc">We understand your goals, users, timeline, and budget. No fluff — just clarity on what needs to be built.</div>
+    </div>
+    <div class="process-step">
+      <span class="step-num">02 —</span>
+      <div class="step-title">Design Sprint</div>
+      <div class="step-desc">Wireframes, prototypes, and UI designs delivered in days. You approve before a single line of code is written.</div>
+    </div>
+    <div class="process-step">
+      <span class="step-num">03 —</span>
+      <div class="step-title">Build & Review</div>
+      <div class="step-desc">Agile development with weekly demos. You see progress every step of the way — no surprises at launch.</div>
+    </div>
+    <div class="process-step">
+      <span class="step-num">04 —</span>
+      <div class="step-title">Launch & Support</div>
+      <div class="step-desc">Deployment, monitoring, and dedicated support after go-live. We don't disappear when the project ends.</div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── CONTACT ── -->
+<section class="section" id="contact">
+  <span class="section-eyebrow reveal">// get in touch</span>
+  <h2 class="section-title reveal">Let's build something <span class="accent">great.</span></h2>
+  <p class="section-sub reveal">Tell us about your project and we'll get back to you within 24 hours with a detailed proposal.</p>
+ 
+  <div class="contact-wrap">
+    <!-- Info -->
+    <div class="contact-info reveal">
+      <h3>We'd love to hear from you</h3>
+      <p>Whether you have a fully formed idea or just a rough concept — reach out and let's figure it out together.</p>
+ 
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <p>Email</p>
+          <p>nexraft03@gmail.com</p>
+        </div>
+      </div>
+ 
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.18 2 2 0 0 1 3.6 1h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.6A16 16 0 0 0 15.4 16.09l.96-.96a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <p>Phone</p>
+          <p>+91 82485 21005</p>
+        </div>
+      </div>
+ 
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <p>Response time</p>
+          <p>Within 24 hours</p>
+        </div>
+      </div>
+ 
+      <div class="contact-detail">
+        <div class="contact-detail-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div class="contact-detail-text">
+          <p>Location</p>
+          <p>Tamil Nadu, India · Remote Worldwide</p>
+        </div>
+      </div>
+    </div>
+ 
+    <!-- Form -->
+    <div class="contact-form reveal">
+      <div id="form-fields">
+        <div class="form-row">
+          <div class="form-group">
+            <label>First Name</label>
+            <input type="text" id="fname" placeholder="First Name" required/>
+          </div>
+          <div class="form-group">
+            <label>Last Name</label>
+            <input type="text" id="lname" placeholder="Last Name"/>
+          </div>
+        </div>
+ 
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="email" placeholder="Enter the email address" required/>
+        </div>
+ 
+        <div class="form-group">
+          <label>Company / Project Name</label>
+          <input type="text" id="company" placeholder="eg : Acme Inc."/>
+        </div>
+ 
+        <div class="form-group">
+          <label>Service Interested In</label>
+          <select id="service">
+            <option value="" disabled selected>Select a service...</option>
+            <option>Basic Website — from ₹5,599</option>
+            <option>Fullstack Web App — from ₹11,259</option>
+            <option>Portfolio Website — from ₹3,299</option>
+            <option>Custom / Not sure yet</option>
+          </select>
+        </div>
+ 
+        <div class="form-group">
+          <label>Estimated Budget</label>
+          <select id="budget">
+            <option value="" disabled selected>Select your budget range...</option>
+            <option>Under ₹1500</option>
+            <option>₹1500 – ₹2,500</option>
+            <option>₹2,500 – ₹5,000</option>
+            <option>₹5,000 – ₹10,000</option>
+            <option>₹15,000+</option>
+          </select>
+        </div>
+ 
+        <div class="form-group">
+          <label>Tell us about your project</label>
+          <textarea id="message" placeholder="Describe your project, goals, timeline, and any specific requirements..."></textarea>
+        </div>
+ 
+        <button class="form-submit" onclick="submitForm()">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+          Send Message
+        </button>
+      </div>
+ 
+      <div class="form-success" id="form-success">
+        <svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+        <div style="font-size:20px;margin-bottom:8px;">Message Sent!</div>
+        <div style="font-size:14px;color:var(--text2);font-weight:300;line-height:1.6;">Thanks for reaching out. We'll review your project and get back to you within 24 hours.</div>
+      </div>
+    </div>
+  </div>
+</section>
+ 
+<!-- ── FOOTER ── -->
+<footer>
+  <div class="foot-logo">NEX<em>RAFT</em></div>
+  <ul class="foot-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#process">Process</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#">Privacy</a></li>
+  </ul>
+  <div class="foot-copy">© 2025 Nexraft. All rights reserved.</div>
+</footer>
+<script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+<script>
+  /* ── EMAILJS INIT ── */
+  (function(){
+    emailjs.init("8A-pKMpVseC59HF-O"); 
+  })();
+
+  /* ── THEME TOGGLE ── */
+  function toggleTheme() {
+    const html = document.documentElement;
+    const isDark = html.getAttribute('data-theme') === 'dark';
+    html.setAttribute('data-theme', isDark ? 'light' : 'dark');
+    document.getElementById('theme-label').textContent = isDark ? 'LIGHT' : 'DARK';
+    document.getElementById('toggle-icon').textContent = isDark ? '☀️' : '🌙';
+  }
+
+  /* ── SCROLL REVEAL ── */
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('visible');
+        observer.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.08 });
+
+  document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+  /* ── FORM SUBMIT ── */
+  function submitForm() {
+    const fname = document.getElementById('fname').value.trim();
+    const lname = document.getElementById('lname').value.trim();
+    const email = document.getElementById('email').value.trim();
+    const company = document.getElementById('company').value.trim();
+    const service = document.getElementById('service').value;
+    const budget = document.getElementById('budget').value;
+    const message = document.getElementById('message').value.trim();
+
+    // Validation
+    if (!fname) { shake('fname'); return; }
+    if (!email || !email.includes('@')) { shake('email'); return; }
+    if (!message) { shake('message'); return; }
+
+    const btn = document.querySelector('.form-submit');
+    btn.textContent = 'Sending...';
+    btn.disabled = true;
+
+    // EMAILJS SEND
+    emailjs.send("service_d2qhzwk", "template_i943jb7", {
+      fname: fname,
+      lname: lname,
+      email: email,
+      company: company,
+      service: service,
+      budget: budget,
+      message: message
+    })
+    .then(function(response) {
+      console.log("SUCCESS!", response.status, response.text);
+
+      // Show success UI
+      document.getElementById('form-fields').style.display = 'none';
+      document.getElementById('form-success').style.display = 'block';
+    }, function(error) {
+      console.log("FAILED...", error);
+      alert("❌ Failed to send message");
+
+      btn.textContent = 'Send Message';
+      btn.disabled = false;
+    });
+  }
+
+  function shake(id) {
+    const el = document.getElementById(id);
+    el.style.borderColor = '#EF4444';
+    el.style.animation = 'shake 0.4s ease';
+    setTimeout(() => {
+      el.style.borderColor = '';
+      el.style.animation = '';
+    }, 600);
+  }
+</script>
+<style>
+  @keyframes shake {
+    0%,100%{transform:translateX(0);}
+    20%{transform:translateX(-6px);}
+    40%{transform:translateX(6px);}
+    60%{transform:translateX(-4px);}
+    80%{transform:translateX(4px);}
+  }
+</style>
+</body>
+</html>
