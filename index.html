@@ -434,6 +434,101 @@ h1 .accent { color: var(--orange); }
 }
 .step-title { font-size: 17px; font-weight: 700; margin-bottom: 10px; color: var(--text); transition: color 0.3s; }
 .step-desc { font-size: 13.5px; color: var(--text2); line-height: 1.7; font-weight: 300; transition: color 0.3s; }
+
+/* ─── PROJECTS ─── */
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+  gap: 28px;
+}
+
+.project-card {
+  background: var(--surface);
+  border: 1px solid var(--border2);
+  border-radius: 18px;
+  overflow: hidden;
+  transition: transform 0.2s, box-shadow 0.2s, border-color 0.3s;
+}
+.project-card:hover {
+  transform: translateY(-5px);
+  box-shadow: var(--shadow);
+  border-color: var(--orange-bd);
+}
+
+.project-cover {
+  display: block;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  position: relative;
+  cursor: pointer;
+  text-decoration: none;
+}
+.project-cover img {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+.project-card:hover .project-cover img { transform: scale(1.05); }
+
+.project-cover-overlay {
+  position: absolute; inset: 0;
+  background: rgba(249,115,22,0.0);
+  display: flex; align-items: center; justify-content: center;
+  transition: background 0.3s;
+}
+.project-cover:hover .project-cover-overlay {
+  background: rgba(249,115,22,0.18);
+}
+.project-cover-overlay svg {
+  opacity: 0; transform: scale(0.8);
+  transition: opacity 0.3s, transform 0.3s;
+  color: #fff;
+}
+.project-cover:hover .project-cover-overlay svg {
+  opacity: 1; transform: scale(1);
+}
+
+.project-body { padding: 24px 26px 28px; }
+
+.project-name {
+  font-size: 18px; font-weight: 800;
+  color: var(--text); margin-bottom: 12px;
+  transition: color 0.3s;
+}
+
+.project-stack {
+  display: flex; flex-wrap: wrap; gap: 8px;
+  margin-bottom: 14px;
+}
+.stack-tag {
+  font-family: 'Fira Code', monospace;
+  font-size: 11px; font-weight: 500;
+  color: var(--orange);
+  background: var(--orange-bg);
+  border: 1px solid var(--orange-bd);
+  border-radius: 6px;
+  padding: 4px 10px;
+  letter-spacing: 0.3px;
+  transition: background 0.3s, border-color 0.3s, color 0.3s;
+}
+
+.project-type {
+  font-size: 12px; font-weight: 600;
+  color: var(--text3); letter-spacing: 1.2px;
+  text-transform: uppercase;
+  display: flex; align-items: center; gap: 6px;
+  transition: color 0.3s;
+}
+.project-type::before {
+  content: '';
+  width: 6px; height: 6px;
+  background: var(--orange);
+  border-radius: 50%;
+  display: inline-block;
+}
+
  
 /* ─── CONTACT ─── */
 .contact-wrap {
@@ -595,6 +690,7 @@ footer {
   <ul class="nav-links">
     <li><a href="#services">Services</a></li>
     <li><a href="#process">Process</a></li>
+    <li><a href="#projects">Projects</a></li>
     <li><a href="#contact">Contact</a></li>
     <li>
       <div class="toggle-wrap">
@@ -757,6 +853,41 @@ footer {
       <div class="step-title">Launch & Support</div>
       <div class="step-desc">Deployment, monitoring, and dedicated support after go-live. We don't disappear when the project ends.</div>
     </div>
+  </div>
+</section>
+
+<!-- ── PROJECTS ── -->
+<section class="section" id="projects">
+  <span class="section-eyebrow reveal">// our work</span>
+  <h2 class="section-title reveal">Projects we've <span class="accent">shipped.</span></h2>
+  <p class="section-sub reveal">Real products, real clients — here's a look at what we've built.</p>
+
+  <div class="projects-grid">
+
+    <!-- Project 1: Jothi Digital Studio -->
+    <div class="project-card reveal">
+      <a href="https://jothidigital.vercel.app" target="_blank" rel="noopener noreferrer" class="project-cover">
+        <img src="./wmremove-transformed.jpeg" alt="Jothi Digital Studio" />
+        <div class="project-cover-overlay">
+          <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+            <polyline points="15 3 21 3 21 9"/>
+            <line x1="10" y1="14" x2="21" y2="3"/>
+          </svg>
+        </div>
+      </a>
+      <div class="project-body">
+        <div class="project-name">Jothi Digital Studio</div>
+        <div class="project-stack">
+          <span class="stack-tag">React.js</span>
+          <span class="stack-tag">Express.js</span>
+          <span class="stack-tag">TailwindCSS</span>
+          <span class="stack-tag">Framer Motion</span>
+        </div>
+        <div class="project-type">Digital Studio Website</div>
+      </div>
+    </div>
+
   </div>
 </section>
  
